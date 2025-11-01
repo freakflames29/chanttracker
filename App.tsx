@@ -1,20 +1,31 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import { StyleSheet, Text, View } from "react-native";
+import ImagePickerExample from "./src/components/ImagePickerExample";
+import { useFonts } from "expo-font";
+import { FontFamily, FontProvider } from "./src/components/FontProvider";
+import NavigationWrapper from "./src/Navigation/NaivgationWrapper";
+// SplashScreen.preventAutoHideAsync();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <FontProvider>
+      <StatusBar style="dark"/>
+      <NavigationWrapper/>
+    </FontProvider>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  textStyle: {
+    color: "#000",
+    fontSize: 24,
+    fontFamily: FontFamily.UrbanistBold,
+    // textAlign: 'center',
   },
 });
