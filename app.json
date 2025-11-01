@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "chanttracker",
+    "name": "Chant Tracker",
     "slug": "chanttracker",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,11 +20,24 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "edgeToEdgeEnabled": false,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.sourav29meow.chanttracker"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+
+
+
+
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you share them with your friends."
+        }
+      ]
+    ]
   }
 }
