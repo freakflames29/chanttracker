@@ -9,7 +9,7 @@ const Stack = createStackNavigator();
 const StackNavigation = () => {
   return (
     <Stack.Navigator
-        initialRouteName={ScreenTypes.LOGIN}
+        initialRouteName={ScreenTypes.SIGNUP}
         screenOptions={{
           headerShown: false,
           animation:"slide_from_right"

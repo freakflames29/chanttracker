@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 interface Props {
@@ -7,7 +7,12 @@ interface Props {
 const WorkingView: React.FC<Props> = (props) => {
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>{props.children}</View>
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ flex: 1, paddingTop: insets.top }}
+    >
+      {props.children}
+    </ScrollView>
   );
 };
 

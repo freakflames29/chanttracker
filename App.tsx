@@ -4,6 +4,7 @@ import ImagePickerExample from "./src/components/ImagePickerExample";
 import { useFonts } from "expo-font";
 import { FontFamily, FontProvider } from "./src/components/FontProvider";
 import NavigationWrapper from "./src/Navigation/NaivgationWrapper";
+import ToastManager from "toastify-react-native/components/ToastManager";
 // SplashScreen.preventAutoHideAsync();
 
 export default function App() {
