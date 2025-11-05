@@ -20,6 +20,7 @@ import { ScreenTypes } from "../adapter/ScreenNames";
 import { useBehavior } from "../hooks/useBehavior";
 import { imagePath } from "../utils/imagepath";
 import { FontFamily } from "../components/FontProvider";
+import { Colors } from "../adapter/Colors";
 
 // ✅ Validation Schema
 const SignupSchema = Yup.object().shape({
@@ -28,7 +29,7 @@ const SignupSchema = Yup.object().shape({
     .required("Email is required"),
   password: Yup.string().required("Password is required"),
   confirmPassword: Yup.string()
-    .oneOf([Yup.ref("password"), ""], "Passwords must match")
+    .oneOf([Yup.ref("password")], "Passwords must match")
     .required("Confirm your password"),
 });
 
@@ -37,38 +38,39 @@ const Signup = () => {
 
   const behavior = useBehavior();
   // ✅ Formik Setup
+
+  const supaSignup = async () => {
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: formik.values.email,
+        password: formik.values.password,
+      });
+
+      if (data) {
+        console.log("Signup Success>>>", data);
+      }
+      if (error) {
+        throw error;
+      }
+    } catch (e) {
+       console.log("Signup Error>>>", e);
+    } finally {
+      formik.setSubmitting(false);
+    }
+  };
+
   const formik = useFormik({
     initialValues: { email: "", password: "", confirmPassword: "" },
     validationSchema: SignupSchema,
-    onSubmit: async (values, { setSubmitting }) => {
-      try {
-        const { error } = await supabase.auth.signUp({
-          email: values.email,
-          password: values.password,
-        });
-
-        if (error) {
-          Alert.alert("Signup Failed", error.message);
-        } else {
-          Alert.alert("Success", "Signup successful", [
-            {
-              text: "OK",
-              onPress: () => navigation.navigate(ScreenTypes.LOGIN as never),
-            },
-          ]);
-        }
-      } catch (err) {
-        Alert.alert("Error", "Something went wrong. Please try again.");
-        console.error("Signup Error:", err);
-      } finally {
-        setSubmitting(false);
-      }
+    onSubmit: (values) => {
+      console.log("Signup values>>>", values);
+      supaSignup();
     },
   });
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={behavior} keyboardVerticalOffset={20}>
-      <ScrollView contentContainerStyle={styles.container}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={behavior}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.container}>
         <View style={styles.imageSection}>
           <Image
             source={imagePath.krishna}
@@ -172,18 +174,18 @@ export default Signup;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     // justifyContent: "center",
     // padding: 20,
     backgroundColor: "#fff",
   },
   content: {
-    flex: 3,
+    flex: 1,
     // backgroundColor: "red",
     padding: 20,
   },
   imageSection: {
-    flex: 1,
+    flex: 5,
     backgroundColor: "blue",
   },
   header: {
@@ -210,7 +212,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   button: {
-    backgroundColor: "#667eea",
+    backgroundColor: Colors.yellow,
     padding: 14,
     borderRadius: 8,
     alignItems: "center",
@@ -220,7 +222,7 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   buttonText: {
-    color: "#fff",
+    color: Colors.black,
     fontSize: 16,
     fontWeight: "600",
   },
