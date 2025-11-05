@@ -15,12 +15,16 @@ import {
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { supabase } from "../utils/supabase";
-import { useNavigation } from "@react-navigation/native";
+import { CommonActions, useNavigation } from "@react-navigation/native";
 import { ScreenTypes } from "../adapter/ScreenNames";
 import { useBehavior } from "../hooks/useBehavior";
 import { imagePath } from "../utils/imagepath";
 import { FontFamily } from "../components/FontProvider";
 import { Colors } from "../adapter/Colors";
+import { useAppDispatch } from "../redux/useAppDispatch";
+import { authActions } from "../redux/slices/authSlice";
+import { ToastMessage } from "../adapter/ToastMessage";
+import CustomTextInput from "../components/CustomTextInput";
 
 // ✅ Validation Schema
 const SignupSchema = Yup.object().shape({
@@ -35,7 +39,7 @@ const SignupSchema = Yup.object().shape({
 
 const Signup = () => {
   const navigation = useNavigation();
-
+  const dispatch = useAppDispatch();
   const behavior = useBehavior();
   // ✅ Formik Setup
 
@@ -47,13 +51,28 @@ const Signup = () => {
       });
 
       if (data) {
+        dispatch(
+          authActions.setUserAndSession({
+            user: data.user,
+            session: data.session,
+          })
+        );
+
+        ToastMessage.TOAST_SHORT_BOTTOM("Welcome to Chant Tracker");
+
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 0,
+            routes: [{ name: ScreenTypes.HOME }],
+          })
+        );
         console.log("Signup Success>>>", data);
       }
       if (error) {
         throw error;
       }
     } catch (e) {
-       console.log("Signup Error>>>", e);
+      console.log("Signup Error>>>", e);
     } finally {
       formik.setSubmitting(false);
     }
@@ -83,7 +102,7 @@ const Signup = () => {
           <Text style={styles.header}>Sign Up</Text>
 
           {/* Email Input */}
-          <TextInput
+          {/* <TextInput
             style={[
               styles.input,
               formik.errors.email && formik.touched.email
@@ -100,8 +119,24 @@ const Signup = () => {
           />
           {formik.touched.email && formik.errors.email && (
             <Text style={styles.errorText}>{formik.errors.email}</Text>
-          )}
+          )} */}
 
+            <CustomTextInput
+              label="Email"
+              placeholder="Email"
+              value={formik.values.email}
+              onChangeText={formik.handleChange("email")}
+              onBlur={formik.handleBlur("email")}
+              error={formik.errors.email}
+              touched={formik.touched.email}
+              secureTextEntry={false}
+              // borderColor="blue"
+              focusedBorderColor="orange"
+              // errorBorderColor="sky"
+
+
+            />
+            
           {/* Password Input */}
           <TextInput
             style={[
